@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 4: POST Registration Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 1 — HTML &amp; DOM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="01_profile_lists.html">1. Profile &amp; Lists</a>
+        <a href="02_course_schedule_table.html">2. Course Table</a>
+        <a href="03_get_search_form.html">3. GET Form</a>
+        <a href="04_post_registration_form.html" class="active">4. POST Form</a>
+        <a href="05_feedback_combined.html">5. Combined</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">HTTP POST Practice</span>
+      <h1>Student Account Registration (<code>method="POST"</code>)</h1>
+      <p>
+        Sends form payload in the HTTP request body rather than the URL. When served via XAMPP, it submits directly to
+        <code>../part2_php/get_post_practice.php</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Registration Details</h2>
+      <form id="post-reg-form" action="../part2_php/get_post_practice.php" method="POST">
+        <!-- Hidden inputs for DevTools, Burp interception & Source Analysis practice -->
+        <input type="hidden" name="form_source" value="html_assignment_page4">
+        <input type="hidden" name="role" value="student">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" name="full_name" minlength="3" maxlength="60" required placeholder="Alice Johnson">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="alice@example.com">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password (min 8 chars)</label>
+            <input type="password" id="password" name="password" minlength="8" required>
+          </div>
+          <div class="form-group">
+            <label for="dob">Enrollment Date</label>
+            <input type="date" id="dob" name="enrollment_date" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="track">Selected Track</label>
+          <select id="track" name="track">
+            <option value="web_dev">Web Development</option>
+            <option value="appsec">Application Security</option>
+            <option value="fullstack">Full-Stack PHP &amp; MySQL</option>
+          </select>
+        </div>
+
+        <button type="submit">Submit POST Registration</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Track Overview Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Track Code</th>
+              <th>Track Name</th>
+              <th>Prerequisites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>web_dev</code></td>
+              <td>Web Development</td>
+              <td>HTML5, CSS3</td>
+            </tr>
+            <tr>
+              <td><code>appsec</code></td>
+              <td>Application Security</td>
+              <td>HTTP, DevTools, Burp Suite</td>
+            </tr>
+            <tr>
+              <td><code>fullstack</code></td>
+              <td>Full-Stack PHP &amp; MySQL</td>
+              <td>PHP 8, SQL Basics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

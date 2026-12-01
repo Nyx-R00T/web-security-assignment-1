@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 5: Combined Forms, Tables, Lists &amp; Console Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 1 — HTML &amp; DOM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="01_profile_lists.html">1. Profile &amp; Lists</a>
+        <a href="02_course_schedule_table.html">2. Course Table</a>
+        <a href="03_get_search_form.html">3. GET Form</a>
+        <a href="04_post_registration_form.html">4. POST Form</a>
+        <a href="05_feedback_combined.html" class="active">5. Combined</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Combined Practice</span>
+      <h1 id="feedback-title">Workshop Feedback &amp; Protocol Summary</h1>
+      <p>Compare GET vs POST forms alongside structured tables, lists, and live Console DOM manipulation.</p>
+    </section>
+
+    <section class="card">
+      <h3>Lab Steps</h3>
+      <ol class="clean-list">
+        <li>Open DevTools (<code>F12</code>) &rarr; <strong>Elements</strong> tab and inspect both forms below.</li>
+        <li>Switch to the <strong>Console</strong> tab and run the sample commands to modify the heading and table styling.</li>
+        <li>Open the <strong>Network</strong> tab and submit each form to compare payload placement.</li>
+      </ol>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3>1. Quick Lookup (GET Form)</h3>
+        <form action="../part2_php/get_post_practice.php" method="GET">
+          <div class="form-group">
+            <label for="ticket-id">Ticket / Reference ID</label>
+            <input type="text" id="ticket-id" name="ticket_id" pattern="[A-Za-z0-9\-]{3,20}" placeholder="LAB-101" required>
+          </div>
+          <button type="submit">Lookup via GET</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>2. Submit Feedback (POST Form)</h3>
+        <form action="../part2_php/get_post_practice.php" method="POST">
+          <div class="form-group">
+            <label for="rating">Rating (1–5)</label>
+            <input type="number" id="rating" name="rating" min="1" max="5" value="5" required>
+          </div>
+          <div class="form-group">
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" rows="3" placeholder="Share your observations..." required></textarea>
+          </div>
+          <button type="submit">Submit Feedback via POST</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>GET vs POST Comparison Table</h3>
+      <div class="table-wrap">
+        <table id="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>HTTP GET</th>
+              <th>HTTP POST</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Location</td>
+              <td>URL Query String</td>
+              <td>HTTP Request Body</td>
+            </tr>
+            <tr>
+              <td>Bookmarkable</td>
+              <td><span class="badge badge-success">Yes</span></td>
+              <td><span class="badge badge-danger">No</span></td>
+            </tr>
+            <tr>
+              <td>Browser History</td>
+              <td>Parameters remain in URL history</td>
+              <td>Parameters not stored in URL</td>
+            </tr>
+            <tr>
+              <td>Typical Use Case</td>
+              <td>Search, filtering, pagination</td>
+              <td>Login, registration, state-changing actions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Console Modification Practice</h3>
+      <div class="terminal-wrap">
+        <div class="terminal-header">
+          <span>DevTools Console Snippets</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="console-5">Copy</button>
+        </div>
+        <pre id="console-5" class="console-box">// 1. Change page title text
+document.getElementById('feedback-title').textContent = 'Live Edited Title';
+
+// 2. Highlight all table headers
+document.querySelectorAll('#comparison-table th').forEach(th => {
+  th.style.backgroundColor = '#dbeafe';
+});
+
+// 3. Inspect form methods and actions
+document.querySelectorAll('form').forEach(f => console.log(f.method, f.action));</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="lab-ui.js"></script>
+</body>
+</html>

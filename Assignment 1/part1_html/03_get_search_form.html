@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 3: GET Search Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 1 — HTML &amp; DOM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="01_profile_lists.html">1. Profile &amp; Lists</a>
+        <a href="02_course_schedule_table.html">2. Course Table</a>
+        <a href="03_get_search_form.html" class="active">3. GET Form</a>
+        <a href="04_post_registration_form.html">4. POST Form</a>
+        <a href="05_feedback_combined.html">5. Combined</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">HTTP GET Practice</span>
+      <h1>Catalog Search Form (<code>method="GET"</code>)</h1>
+      <p>
+        Submitting sends form parameters in the URL query string (e.g., <code>?query=php&amp;category=php&amp;level=beginner</code>).
+        Observe both the address bar and DevTools <strong>Network</strong> tab.
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Search Parameters</h2>
+        <form id="get-search-form" action="03_get_search_form.html" method="GET">
+          <div class="form-group">
+            <label for="search-query">Search Keyword</label>
+            <input type="search" id="search-query" name="query" placeholder="e.g. PHP MySQL" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="all">All Topics</option>
+              <option value="html">HTML &amp; DOM</option>
+              <option value="php">PHP &amp; MySQL</option>
+              <option value="http">HTTP &amp; Burp Suite</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Difficulty Level</label>
+            <div class="inline-options">
+              <label><input type="radio" name="level" value="beginner" checked> Beginner</label>
+              <label><input type="radio" name="level" value="intermediate"> Intermediate</label>
+              <label><input type="radio" name="level" value="advanced"> Advanced</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Filters</label>
+            <div class="inline-options">
+              <label><input type="checkbox" name="has_lab" value="yes"> Includes Lab Exercise</label>
+              <label><input type="checkbox" name="printable" value="1"> Printable</label>
+            </div>
+          </div>
+
+          <button type="submit">Send GET Request</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Parsed URL Query String</h2>
+        <div id="get-output">
+          <div class="alert alert-info">Submit the form on the left to inspect live <code>URLSearchParams</code> key-value pairs.</div>
+        </div>
+
+        <h3>GET Method Characteristics</h3>
+        <ul class="clean-list">
+          <li>Parameters appear visibly in the URL query string.</li>
+          <li>Requests can be bookmarked, shared, and cached by browsers.</li>
+          <li>Never use <code>GET</code> for passwords, tokens, or sensitive inputs.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const out = document.getElementById('get-output');
+    if ([...params.keys()].length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      const table = document.createElement('table');
+      table.innerHTML = '<thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody></tbody>';
+      const tbody = table.querySelector('tbody');
+      for (const [k, v] of params.entries()) {
+        const tr = document.createElement('tr');
+        const tdKey = document.createElement('td');
+        const tdVal = document.createElement('td');
+        const code = document.createElement('code');
+        code.textContent = k;
+        tdKey.appendChild(code);
+        tdVal.textContent = v;
+        tr.appendChild(tdKey);
+        tr.appendChild(tdVal);
+        tbody.appendChild(tr);
+      }
+      wrap.appendChild(table);
+      out.innerHTML = '';
+      out.appendChild(wrap);
+    }
+  </script>
+</body>
+</html>

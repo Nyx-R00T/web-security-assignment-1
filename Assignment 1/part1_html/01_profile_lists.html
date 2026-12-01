@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1: Student Profile &amp; Lists</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 1 — HTML &amp; DOM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="01_profile_lists.html" class="active">1. Profile &amp; Lists</a>
+        <a href="02_course_schedule_table.html">2. Course Table</a>
+        <a href="03_get_search_form.html">3. GET Form</a>
+        <a href="04_post_registration_form.html">4. POST Form</a>
+        <a href="05_feedback_combined.html">5. Combined</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="profile-intro" data-role="student-profile">
+      <span class="badge">HTML Lists &amp; DevTools Inspection</span>
+      <h1 id="main-heading">Web Security &amp; Development Student Profile</h1>
+      <p id="status-banner">
+        Open Browser Developer Tools (<code>F12</code>) to inspect these semantic lists and modify nodes live via the Console.
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3>Unordered List: Core Technical Skills</h3>
+        <ul id="skills-list" class="clean-list">
+          <li>HTML5 Semantic Structure &amp; Forms</li>
+          <li>CSS3 Grid, Flexbox &amp; Responsive Design</li>
+          <li>PHP Server-Side Scripting
+            <ul class="clean-list">
+              <li>Variables, Loops &amp; Functions</li>
+              <li><code>$_GET</code> &amp; <code>$_POST</code> Request Handling</li>
+              <li>MySQL Database Connectivity (PDO)</li>
+            </ul>
+          </li>
+          <li>HTTP Protocol &amp; Burp Suite Analysis</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Ordered List: Assignment Workflow</h3>
+        <ol id="workflow-steps" class="clean-list" type="1">
+          <li>Build 5 HTML pages using forms, tables, and lists.</li>
+          <li>Inspect DOM nodes and edit content in the Browser Console.</li>
+          <li>Configure XAMPP and run the 10 PHP practice scripts.</li>
+          <li>Intercept and inspect GET/POST requests using Burp Suite.</li>
+          <li>Analyze source code and technologies on 10 websites.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>Description List: Key Web Terms</h3>
+      <dl class="term-list">
+        <div>
+          <dt>GET Method</dt>
+          <dd>Appends form data to the URL query string; ideal for searches, filters, and bookmarkable views.</dd>
+        </div>
+        <div>
+          <dt>POST Method</dt>
+          <dd>Transmits form data in the HTTP request body; standard for authentication and state-changing actions.</dd>
+        </div>
+        <div>
+          <dt>DOM (Document Object Model)</dt>
+          <dd>In-memory tree representation of HTML nodes that DevTools and JavaScript can inspect and mutate live.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h3>Try in Browser Console</h3>
+      <div class="terminal-wrap">
+        <div class="terminal-header">
+          <span class="terminal-dots">
+            <span class="terminal-dot" style="background:#ef4444"></span>
+            <span class="terminal-dot" style="background:#f59e0b"></span>
+            <span class="terminal-dot" style="background:#10b981"></span>
+            <span style="margin-left:0.4rem;">DevTools Console Snippets</span>
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="console-1">Copy</button>
+        </div>
+        <pre id="console-1" class="console-box">document.getElementById('main-heading').textContent = 'Modified via Browser Console!';
+document.getElementById('status-banner').style.color = '#fde68a';
+const li = document.createElement('li');
+li.textContent = 'DOM Manipulation Practice';
+document.getElementById('skills-list').appendChild(li);</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="lab-ui.js"></script>
+</body>
+</html>

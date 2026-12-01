@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Assignment1-StaticLab 1.0">
+  <title>Part 4: AcmeSec Demo Portal (Source Analysis Target)</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <!-- TODO: Remove staging endpoint /api/v1/debug-users before production deploy -->
+  <!-- Dev contact: dev-team@example.local | Test promo code: LABTEST50 -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 4 — Source Code Analysis</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="../part1_html/01_profile_lists.html">Part 1: HTML</a>
+        <a href="../part2_php/index.php">Part 2: PHP</a>
+        <a href="../part3_http_lab/burp_lab.php">Part 3: Burp Lab</a>
+        <a href="practice_target.html" class="active">Source Target</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">AcmeSec Demo Portal</span>
+      <h1>Source Code Analysis Target</h1>
+      <p>
+        Press <code>Ctrl + U</code> (View Page Source) or run <code>python part4_source_analysis/analyzer.py part4_source_analysis/practice_target.html</code>
+        to uncover hidden inputs, HTML comments, form validation rules, and technology clues.
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge badge-danger">Form 1: POST Login</span>
+        <h2 style="margin-top:0.5rem;">Member Sign In</h2>
+        <form action="/login_process.php" method="POST">
+          <input type="hidden" name="csrf_token" value="demo-static-token-12345">
+          <input type="hidden" name="account_tier" value="free">
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" minlength="4" maxlength="25" pattern="[A-Za-z0-9_]+" required placeholder="alice_01">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="alice@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="8" required placeholder="••••••••">
+          </div>
+
+          <button type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <span class="badge">Form 2: GET Search</span>
+        <h2 style="margin-top:0.5rem;">Knowledge Base Lookup</h2>
+        <!-- Legacy search form left in template -->
+        <form action="/search.php" method="GET">
+          <div class="form-group">
+            <label for="search-q">Search Query</label>
+            <input type="search" id="search-q" name="q" maxlength="100" required placeholder="Search documentation...">
+          </div>
+          <button type="submit">Search</button>
+        </form>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1.25rem 0;">
+        <h3>What to Look For</h3>
+        <ul class="clean-list">
+          <li>2 hidden inputs (<code>csrf_token</code>, <code>account_tier</code>)</li>
+          <li>HTML comments referencing staging endpoints &amp; test promo codes</li>
+          <li>Client-side validation attributes (<code>pattern</code>, <code>minlength</code>, <code>required</code>)</li>
+          <li><code>&lt;meta name="generator"&gt;</code> and inline script path clues</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Internal note: admin panel moved to /internal-admin-portal
+    const apiEndpoint = "/api/v1/profile";
+  </script>
+</body>
+</html>

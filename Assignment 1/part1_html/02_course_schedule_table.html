@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 2: Course Schedule &amp; Tables</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">A1</span>
+        <span>Part 1 — HTML &amp; DOM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Portal</a>
+        <a href="01_profile_lists.html">1. Profile &amp; Lists</a>
+        <a href="02_course_schedule_table.html" class="active">2. Course Table</a>
+        <a href="03_get_search_form.html">3. GET Form</a>
+        <a href="04_post_registration_form.html">4. POST Form</a>
+        <a href="05_feedback_combined.html">5. Combined</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">HTML Tables &amp; Cell Spanning</span>
+      <h1 id="table-title">Weekly Lab Schedule &amp; Grading Breakdown</h1>
+      <p>Demonstrates semantic <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>rowspan</code>, and <code>colspan</code>.</p>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table id="schedule-table">
+          <caption>Web Foundations &amp; Security Lab Timetable</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Module</th>
+              <th scope="col">Topic</th>
+              <th scope="col">Status</th>
+              <th scope="col">Lab Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" rowspan="2">Monday</th>
+              <td><span class="badge">Module 1</span></td>
+              <td>HTML Forms, Tables &amp; Lists</td>
+              <td><span class="badge badge-success">Core</span></td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td><span class="badge">Module 1</span></td>
+              <td>Browser DevTools &amp; Console DOM Edits</td>
+              <td><span class="badge badge-success">Core</span></td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">Wednesday</th>
+              <td><span class="badge">Module 2</span></td>
+              <td>PHP Scripting &amp; MySQL Integration</td>
+              <td><span class="badge badge-warning">Server</span></td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">Friday</th>
+              <td><span class="badge">Module 3 &amp; 4</span></td>
+              <td>Burp Suite Interception &amp; Source Analysis</td>
+              <td><span class="badge badge-danger">Security</span></td>
+              <td>3</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Total Weekly Practice Hours</td>
+              <td id="total-hours">9</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3>DevTools Inspection Checklist</h3>
+        <ul class="clean-list">
+          <li>Inspect <code>&lt;table&gt;</code> cell spacing and borders in the DevTools <strong>Computed</strong> box model tab.</li>
+          <li>Hover over <code>&lt;tr&gt;</code> elements in <strong>Elements</strong> to visualize row bounding boxes.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Try in Browser Console</h3>
+        <div class="terminal-wrap">
+          <div class="terminal-header">
+            <span>Console Commands</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-target="console-2">Copy</button>
+          </div>
+          <pre id="console-2" class="console-box">document.querySelectorAll('#schedule-table tbody tr').length;
+document.getElementById('total-hours').textContent = '12 (Updated)';</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="lab-ui.js"></script>
+</body>
+</html>

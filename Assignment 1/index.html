@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 1 — Web Foundations &amp; AppSec Lab Portal</title>
+  <link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">A1</span>
+        <span>Web &amp; Security Lab Portal</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Portal</a>
+        <a href="part1_html/01_profile_lists.html">Part 1: HTML</a>
+        <a href="part2_php/index.php">Part 2: PHP &amp; MySQL</a>
+        <a href="part3_http_lab/burp_lab.php">Part 3: Burp Lab</a>
+        <a href="part4_source_analysis/practice_target.html">Part 4: Source Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Assignment 1 Workspace</span>
+      <h1>Web Foundations, PHP/MySQL, HTTP Analysis &amp; Source Review</h1>
+      <p>
+        Interactive lab portal covering HTML5 semantics and DevTools manipulation, 10 PHP fundamentals with MySQL authentication,
+        live HTTP request/response interception for Burp Suite, and source code analysis tooling.
+      </p>
+    </section>
+
+    <section class="grid-4">
+      <div class="stat-card">
+        <div class="stat-label">Part 1 — HTML &amp; DOM</div>
+        <div class="stat-value">5 Pages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Part 2 — PHP &amp; MySQL</div>
+        <div class="stat-value">10+ Scripts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Part 3 — HTTP &amp; Burp</div>
+        <div class="stat-value">2 Lab Servers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Part 4 — Source Audit</div>
+        <div class="stat-value">CLI + 10-Site Sheet</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card card-interactive">
+        <span class="badge">Part 1</span>
+        <h2>Basic HTML Pages &amp; DevTools</h2>
+        <p>Explore lists, complex tables, GET/POST forms, Elements inspector workflows, and live Browser Console DOM manipulation.</p>
+        <ul class="clean-list">
+          <li><a href="part1_html/01_profile_lists.html">Page 1: Profile &amp; Lists</a></li>
+          <li><a href="part1_html/02_course_schedule_table.html">Page 2: Course Schedule Table</a></li>
+          <li><a href="part1_html/03_get_search_form.html">Page 3: GET Search Form</a></li>
+          <li><a href="part1_html/04_post_registration_form.html">Page 4: POST Registration Form</a></li>
+          <li><a href="part1_html/05_feedback_combined.html">Page 5: Combined Forms &amp; Console Lab</a></li>
+        </ul>
+        <a class="btn" href="part1_html/01_profile_lists.html">Open Part 1</a>
+      </article>
+
+      <article class="card card-interactive">
+        <span class="badge">Part 2</span>
+        <h2>PHP Scripting &amp; MySQL Auth</h2>
+        <p>Run 10 styled PHP practice scripts, test <code>$_GET</code>/<code>$_POST</code> handlers, and authenticate against MySQL using PDO sessions.</p>
+        <ul class="clean-list">
+          <li><a href="part2_php/index.php">PHP Hub (Scripts 01–10)</a></li>
+          <li><a href="part2_php/get_post_practice.php">$_GET &amp; $_POST Practice</a></li>
+          <li><a href="part2_php/login.php">MySQL Login Form</a> &amp; <a href="part2_php/register.php">Register</a></li>
+          <li><code>part2_php/database.sql</code> &amp; <code>part2_php/README.md</code></li>
+        </ul>
+        <a class="btn" href="part2_php/index.php">Open Part 2 (via XAMPP)</a>
+      </article>
+
+      <article class="card card-interactive">
+        <span class="badge">Part 3</span>
+        <h2>HTTP Request/Response &amp; Burp Suite</h2>
+        <p>Intercept GET/POST parameters in real time, tamper hidden checkout fields, inspect <code>Set-Cookie</code> tokens, and analyze headers.</p>
+        <ul class="clean-list">
+          <li><a href="part3_http_lab/burp_lab.php">PHP HTTP Telemetry Target</a></li>
+          <li><code>python part3_http_lab/local_http_lab.py</code> (Fallback on <code>:8081</code>)</li>
+          <li><code>part3_http_lab/BURP_SUITE_GUIDE.md</code></li>
+        </ul>
+        <a class="btn" href="part3_http_lab/burp_lab.php">Open HTTP Lab</a>
+      </article>
+
+      <article class="card card-interactive">
+        <span class="badge">Part 4</span>
+        <h2>Source Code Analysis &amp; Wappalyzer</h2>
+        <p>Practice <code>Ctrl+U</code> source auditing, hidden field discovery, client-side validation extraction, and technology fingerprinting.</p>
+        <ul class="clean-list">
+          <li><a href="part4_source_analysis/practice_target.html">Demo Portal Target (Source Audit)</a></li>
+          <li><code>python part4_source_analysis/analyzer.py ...</code></li>
+          <li><code>part4_source_analysis/SOURCE_ANALYSIS_REPORT.md</code></li>
+        </ul>
+        <a class="btn" href="part4_source_analysis/practice_target.html">Open Demo Target</a>
+      </article>
+    </section>
+
+    <p class="footer-note">
+      Note: Static HTML pages open directly in any browser; PHP/MySQL pages require Apache + MySQL (XAMPP/WAMP/LAMP).
+    </p>
+  </main>
+</body>
+</html>
